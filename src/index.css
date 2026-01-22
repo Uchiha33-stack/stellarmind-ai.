@@ -1,0 +1,252 @@
+@import url('https://fonts.googleapis.com/css2?family=Orbitron:wght@400;500;600;700&family=Inter:wght@300;400;500;600&display=swap');
+
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+@layer base {
+  :root {
+    --background: 240 15% 4%;
+    --foreground: 210 40% 96%;
+
+    --card: 240 15% 8%;
+    --card-foreground: 210 40% 96%;
+
+    --popover: 240 15% 6%;
+    --popover-foreground: 210 40% 96%;
+
+    --primary: 195 100% 50%;
+    --primary-foreground: 240 15% 4%;
+
+    --secondary: 240 30% 16%;
+    --secondary-foreground: 210 40% 96%;
+
+    --muted: 240 20% 12%;
+    --muted-foreground: 215 20% 55%;
+
+    --accent: 270 60% 60%;
+    --accent-foreground: 210 40% 98%;
+
+    --destructive: 0 84% 60%;
+    --destructive-foreground: 210 40% 98%;
+
+    --border: 240 20% 18%;
+    --input: 240 20% 14%;
+    --ring: 195 100% 50%;
+
+    --radius: 0.75rem;
+
+    /* Custom space theme tokens */
+    --space-black: 240 15% 4%;
+    --midnight-blue: 235 40% 8%;
+    --nebula-purple: 270 60% 60%;
+    --stellar-cyan: 195 100% 50%;
+    --cosmic-glow: 195 100% 60%;
+    --star-white: 0 0% 95%;
+
+    /* Gradients */
+    --gradient-space: linear-gradient(135deg, hsl(var(--space-black)) 0%, hsl(var(--midnight-blue)) 100%);
+    --gradient-nebula: linear-gradient(135deg, hsl(var(--stellar-cyan) / 0.2) 0%, hsl(var(--nebula-purple) / 0.2) 100%);
+    --gradient-glow: radial-gradient(ellipse at center, hsl(var(--stellar-cyan) / 0.15) 0%, transparent 70%);
+
+    /* Shadows */
+    --shadow-glow: 0 0 40px hsl(var(--stellar-cyan) / 0.3);
+    --shadow-card: 0 8px 32px hsl(var(--space-black) / 0.8);
+
+    --sidebar-background: 240 15% 6%;
+    --sidebar-foreground: 210 40% 96%;
+    --sidebar-primary: 195 100% 50%;
+    --sidebar-primary-foreground: 240 15% 4%;
+    --sidebar-accent: 240 20% 12%;
+    --sidebar-accent-foreground: 210 40% 96%;
+    --sidebar-border: 240 20% 18%;
+    --sidebar-ring: 195 100% 50%;
+  }
+
+  .dark {
+    --background: 240 15% 4%;
+    --foreground: 210 40% 96%;
+    --card: 240 15% 8%;
+    --card-foreground: 210 40% 96%;
+    --popover: 240 15% 6%;
+    --popover-foreground: 210 40% 96%;
+    --primary: 195 100% 50%;
+    --primary-foreground: 240 15% 4%;
+    --secondary: 240 30% 16%;
+    --secondary-foreground: 210 40% 96%;
+    --muted: 240 20% 12%;
+    --muted-foreground: 215 20% 55%;
+    --accent: 270 60% 60%;
+    --accent-foreground: 210 40% 98%;
+    --destructive: 0 62.8% 30.6%;
+    --destructive-foreground: 210 40% 98%;
+    --border: 240 20% 18%;
+    --input: 240 20% 14%;
+    --ring: 195 100% 50%;
+    --sidebar-background: 240 15% 6%;
+    --sidebar-foreground: 210 40% 96%;
+    --sidebar-primary: 195 100% 50%;
+    --sidebar-primary-foreground: 240 15% 4%;
+    --sidebar-accent: 240 20% 12%;
+    --sidebar-accent-foreground: 210 40% 96%;
+    --sidebar-border: 240 20% 18%;
+    --sidebar-ring: 195 100% 50%;
+  }
+}
+
+@layer base {
+  * {
+    @apply border-border;
+  }
+
+  body {
+    @apply bg-background text-foreground font-sans antialiased;
+    font-family: 'Inter', sans-serif;
+  }
+}
+
+@layer utilities {
+  .font-display {
+    font-family: 'Orbitron', sans-serif;
+  }
+
+  .text-glow {
+    text-shadow: 0 0 20px hsl(var(--stellar-cyan) / 0.6), 0 0 40px hsl(var(--stellar-cyan) / 0.3);
+  }
+
+  .border-glow {
+    box-shadow: 0 0 20px hsl(var(--stellar-cyan) / 0.2), inset 0 0 20px hsl(var(--stellar-cyan) / 0.05);
+  }
+
+  .bg-space-gradient {
+    background: var(--gradient-space);
+  }
+
+  .bg-nebula-gradient {
+    background: var(--gradient-nebula);
+  }
+}
+
+/* Starfield animation */
+@keyframes twinkle {
+  0%, 100% { opacity: 0.3; }
+  50% { opacity: 1; }
+}
+
+@keyframes float {
+  0%, 100% { transform: translateY(0px); }
+  50% { transform: translateY(-10px); }
+}
+
+@keyframes drift {
+  0% { transform: translate(0, 0); }
+  25% { transform: translate(10px, -15px); }
+  50% { transform: translate(-5px, -25px); }
+  75% { transform: translate(-15px, -10px); }
+  100% { transform: translate(0, 0); }
+}
+
+@keyframes float-slow {
+  0% { transform: translateY(0) translateX(0); }
+  33% { transform: translateY(-20px) translateX(10px); }
+  66% { transform: translateY(-10px) translateX(-5px); }
+  100% { transform: translateY(0) translateX(0); }
+}
+
+@keyframes pulse-glow {
+  0%, 100% { box-shadow: 0 0 20px hsl(var(--stellar-cyan) / 0.3); }
+  50% { box-shadow: 0 0 40px hsl(var(--stellar-cyan) / 0.5); }
+}
+
+@keyframes shimmer {
+  0% { background-position: -200% 0; }
+  100% { background-position: 200% 0; }
+}
+
+@keyframes fade-in-up {
+  0% { opacity: 0; transform: translateY(20px); }
+  100% { opacity: 1; transform: translateY(0); }
+}
+
+@keyframes slide-in-left {
+  0% { opacity: 0; transform: translateX(-20px); }
+  100% { opacity: 1; transform: translateX(0); }
+}
+
+.animate-twinkle {
+  animation: twinkle 3s ease-in-out infinite;
+}
+
+.animate-float {
+  animation: float 6s ease-in-out infinite;
+}
+
+.animate-drift {
+  animation: drift 20s ease-in-out infinite;
+}
+
+.animate-float-slow {
+  animation: float-slow 15s ease-in-out infinite;
+}
+
+.animate-pulse-glow {
+  animation: pulse-glow 2s ease-in-out infinite;
+}
+
+.animate-fade-in-up {
+  animation: fade-in-up 0.5s ease-out forwards;
+}
+
+.animate-slide-in-left {
+  animation: slide-in-left 0.4s ease-out forwards;
+}
+
+.animate-shimmer {
+  background: linear-gradient(
+    90deg,
+    hsl(var(--stellar-cyan) / 0.1) 0%,
+    hsl(var(--stellar-cyan) / 0.3) 50%,
+    hsl(var(--stellar-cyan) / 0.1) 100%
+  );
+  background-size: 200% 100%;
+  animation: shimmer 2s ease-in-out infinite;
+}
+
+/* Typewriter cursor */
+@keyframes blink {
+  0%, 50% { opacity: 1; }
+  51%, 100% { opacity: 0; }
+}
+
+.typewriter-cursor::after {
+  content: '▋';
+  animation: blink 1s step-end infinite;
+  color: hsl(var(--stellar-cyan));
+}
+
+/* Smooth scrollbar */
+.smooth-scroll {
+  scroll-behavior: smooth;
+}
+
+.custom-scrollbar::-webkit-scrollbar {
+  width: 6px;
+}
+
+.custom-scrollbar::-webkit-scrollbar-track {
+  background: transparent;
+}
+
+.custom-scrollbar::-webkit-scrollbar-thumb {
+  background: hsl(var(--border));
+  border-radius: 3px;
+}
+
+.custom-scrollbar::-webkit-scrollbar-thumb:hover {
+  background: hsl(var(--stellar-cyan) / 0.5);
+}
+
+/* Smooth transitions for all interactive elements */
+* {
+  transition-timing-function: cubic-bezier(0.4, 0, 0.2, 1);
+}
